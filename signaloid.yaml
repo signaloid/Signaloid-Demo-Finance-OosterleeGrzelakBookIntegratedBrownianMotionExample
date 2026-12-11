@@ -1,0 +1,37 @@
+# Core suitability, checked with UxHw SDK 9.0.0 against native Monte Carlo:
+#   - Mercury: all outputs. W and I share the same increments, so the core
+#     must track the dependence between them.
+#   - Athens, Rome: not suitable. With DependencyTracking: Basic the variance
+#     of -S 0 is about 100 instead of 0.5. With None the dependence is lost:
+#     -S 1 reads 0.031 instead of 0.094 and -S 3 reads -1.03 instead of -0.52.
+MinimumCore:
+    Microarchitecture: Mercury
+    DependencyTracking: Advanced
+    MemorySize: 256000
+    Precision: 32
+
+TraceVariables:
+    - File: "main.c"
+      LineNumber: 46
+      Expression: "outputVariables[0:3]"
+
+BenchmarkingVariables:
+    - VariableName: outputVariables[0]
+      VariableDescription: Portfolio Value At Brownian Path End
+      OutputObject: Distribution
+      CommandLineArguments: -S 0
+    - VariableName: outputVariables[1]
+      VariableDescription: Call Option
+      OutputObject: Distribution
+      CommandLineArguments: -S 1
+    - VariableName: outputVariables[2]
+      VariableDescription: Put Option
+      OutputObject: Distribution
+      CommandLineArguments: -S 2
+    - VariableName: outputVariables[3]
+      VariableDescription: Value at Risk
+      OutputObject: Scalar
+      CommandLineArguments: -S 3
+
+BenchmarkingAllOutputs:
+    - CommandLineArguments: -S 4
